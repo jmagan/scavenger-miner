@@ -1,0 +1,73 @@
+# Root dependencies
+node_modules/
+dist/
+*.log
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+
+# Keep example files
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Package specific
+packages/*/dist/
+packages/*/node_modules/
+packages/*/.env
+packages/*/.env.development
+packages/*/.env.staging
+packages/*/.env.production
+
+# Keep example files in packages
+!packages/*/.env.example
+
+# Database
+postgres-ssl/*.key
+postgres-ssl/*.crt
+postgres-ssl/*.pem
+*.sql
+
+# Logs
+logs/
+*.log
+combined.log
+error.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test files
+coverage/
+*.tgz
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# API Keys and sensitive data
+*.pem
+*.p12
+*.pfx
+secrets/
+config/secrets/
+
+# Backup files
+*.backup
+*.bak
+
+*.tsbuildinfo

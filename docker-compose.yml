@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  scavenger-mine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Force rebuild with --build arg or when source changes
+      args:
+        - NODE_ENV=production
+      # Add labels for better image management
+      labels:
+        - "app=scavenger-mine-for-all"
+        - "version=latest"
+    image: scavenger-mine-for-all:latest
+    container_name: scavenger-mine-for-all
+    restart: unless-stopped
+    environment:
+      # Logging
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      NODE_ENV: ${NODE_ENV:-production}
+      
+      # Security
+      API_KEY: ${API_KEY:?API_KEY is required}
+      
+      # Machine ID
+      MACHINE_ID: ${MACHINE_ID:?MACHINE_ID is required}
+      
+      # Backend API
+      BACKEND_URL: ${BACKEND_URL:-http://adatools.info}
+      
+      # Worker configuration
+      WORKER_NUMBER: ${WORKER_NUMBER:-1}
+      WORKER_THREADS: ${WORKER_THREADS:-10}
+      
+      # Challenge Solver
+      CHALLENGE_SOLVER_PATH: ${CHALLENGE_SOLVER_PATH:-/app/bin/solution-finder}
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('Health check passed')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    # Optional: Mount volumes for persistent data or logs
+    volumes:
+      - ./logs:/app/logs
+    
+    # Resource requirements
+    deploy:
+      resources:
+        reservations:
+          memory: 2G        # Minimum required memory: 2GB
